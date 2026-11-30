@@ -1,0 +1,23 @@
+Multi stage docker file for Node.js application
+
+Dokcer file:
+
+FROM node:22-apline as dependencies
+WORKDIR /app1
+COPY package*.json ./
+RUN npm ci
+
+FROM node:22-alpine as build
+WORKDIR /app1
+COPY --from=dependencies /app/node_modules ./node_modules
+COPY . .   ------------>>>>>>>>>>>>>>>>>>>>>>>>>>>>-------->>>>>>>>>>>>>>>>   //get the source code from your local system
+RUN npm run build
+
+FFROM node:22-alpine as prod
+WORKDIR /app1
+COPY package*.jsom ./
+RUN npm ci --omit=dev
+COPY --from=build /app/dist ./dist
+EXPOSE 3000
+USER node
+CMD ["node", "dist/server.js"]
