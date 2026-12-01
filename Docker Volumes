@@ -1,0 +1,20 @@
+************************ DOcker Volumes ***********************
+Volumes are persistent data stores for containers, created and managed by Docker. You can create a volume explicitly using the docker volume create command, or Docker can create a volume during container or service creation.
+
+When you create a volume, it's stored within a directory on the Docker host. When you mount the volume into a container, this directory is what's mounted into the container. This is similar to the way that bind mounts work,
+except that volumes are managed by Docker and are isolated from the core functionality of the host machine.
+
+<<<<<<<<<<<<<<<<   
+NOTE: 1. We can not attch a volume to already existing container. 
+      2. We can share our volume to multiple containers.
+      3. We have to create a volume before creating containers.
+>>>>>>>>>>>>>>>>
+
+
+Docker Volume Commnds:
+1. Command to create a volume: docker volume create volume_name
+                      Example: docker create mydata_vol
+2. Command to check list of volumes: docker volume ls
+3. Commnd to inspect a volume: docker volume inspect volume_name
+4. Command to create a container and attach or mount the volume to that container: docker -itd --name container_name --mount src=volume_name,destination=container_path image_name
+                                                                          Example: docker -itd --name mycontainer --mount src=mydata_vol,destination=/myapp/ nginx
