@@ -18,3 +18,7 @@ Docker Volume Commnds:
 3. Commnd to inspect a volume: docker volume inspect volume_name
 4. Command to create a container and attach or mount the volume to that container: docker -itd --name container_name --mount src=volume_name,destination=container_path image_name
                                                                           Example: docker -itd --name mycontainer --mount src=mydata_vol,destination=/myapp/ nginx
+Note: Here after creating the container and volume, we can share the same volume to different containers and when we made chnages like adding a file or delete a file, the same changes will happen in another container which
+      having same volume. Also those same changes will get chnaged in volume. To avoid this issue we need to use readonly command while creating the container. With this we can not able to add or delete or modify the container
+      whatever we to need add or delete or modify we have do that in volume. So from their chnages will reflect to containers.
+5. Command to create a readonly container: docker -itd --name mycontainer --mount src=mydata_vol,destination=/myapp,readonly nginx
