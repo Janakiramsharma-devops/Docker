@@ -42,9 +42,12 @@ Command: docker run -itd --name cont-name -p host-port:container-port -v $(path)
 
 
 
-
-
-
+TASK: 1. write a docker for database
+      2. Create an image
+      3. Create a volume for database
+      4. Create a container for database and mount the volume(/var/lib/mysql)
+      5. Mount the volume to multiple containers (2 to 4)
+      6. Insert some data into that database and verify the data is replication on another container also.
 
 
 
