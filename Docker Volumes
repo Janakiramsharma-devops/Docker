@@ -22,3 +22,31 @@ Note: Here after creating the container and volume, we can share the same volume
       having same volume. Also those same changes will get chnaged in volume. To avoid this issue we need to use readonly command while creating the container. With this we can not able to add or delete or modify the container
       whatever we to need add or delete or modify we have do that in volume. So from their chnages will reflect to containers.
 5. Command to create a readonly container: docker -itd --name mycontainer --mount src=mydata_vol,destination=/myapp,readonly nginx
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+            NOTE: Till now this process is called CONTAINER TO CONTAINER. Here we need volume to save our data inside of a container. Because if container crashes we can lost the data. So volumes help
+                  to keep our data even though container deleted.
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+NOW HOST TO CONTAINER:
+``````````````````````
+Here we keep our data in our host (your server were you install docker it is called HOST) inside a specific path. And then we will mount that host path to container. If we made chnages in host same will reflect in
+container also and container chnages will reflect in host also.
+
+Command: docker run -itd --name cont-name -p host-port:container-port -v $(path):destination-path image
+         docker run -itd --name cont1 -p 1111:80 -v $(/root/myapp/):/usr/share/nginx/html nginx  ---->//usr/share/nginx/html this nginx default path
+
+
+
+
+
+
+
+
+
+
+
