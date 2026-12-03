@@ -88,15 +88,17 @@ First build the docker-compose:-- docker-compose build  //TO BUILD WE NEED TO IN
 second execute the docker-compose:-- docker-compose up -d
 
 So we don't need to change the image in docker-compose every time manually. Whenever any changes happened build the docker-compose and then execute docker-compose.
-___________________________________________________________________________________________________________________________________________________________________________________________________________
+____________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
 
 
                           ***************************************** DOKCER_COMPOSE *************************************
                           ``````````````````````````````````````````````````````````````````````````````````````````````
                                                   <<<<<<<<<<<<<<<<<<<< PART TWO >>>>>>>>>>>>>>>>>>>>
 
-Now integrate volume and networks to the Docker-compose file.
-
+=====> Integrate volume and networks to the Docker-compose file:
+````````````````````````````````````````````````````````````````
 ---
 services:
   bank:
@@ -146,6 +148,81 @@ In Network we have different types of networks and network drivers:
 1. Name: Bridge their host is also Bridge
 2. Name: Host their host is also Host
 3. Name: None their host is also Null
+
+
+=====> Integrate ENVIRONMENT VARIABLES (ENV) in Docker-compose:
+```````````````````````````````````````````````````````````````
+First add the variables in your local server. File name should end with .env extension.
+Example: vim dev.env //Inside pass the variables
+
+vim dev.env:
+api=www.mydev-api.com
+env=dev
+client=mphasis
+app=talentnext
+port=5000
+user=ayyappa
+
+Now we need this ENV file in bank service. Integrate ENV file in Bank service.
+
+Docker-compose file:
+---
+services:
+  bank:
+    container_name: frontend-cont
+    build: ./bank/
+    ports:
+      - "1111:80"
+    volumes:
+      - volume1: /aws/
+    networks:
+      - network1
+    env-file:
+      - dev.env
+  bus:
+    container_name: backend-cont
+    build: ./bus/
+    ports:
+      - "1112:80"
+    volumes:
+      - volume2: /devops/
+    networks:
+      - network2
+  flight:
+    container_name: database
+    build: ./flight/
+    ports:
+      - "1113:80"
+    volumes:
+      - volume 3: /devsecops/
+    networks:
+      - network3
+
+Execute this file:-- docker-compose up -d
+
+==================================================================================================================================================================================
+NOTE: TO CHECK THE ENV EVERY TIME WE WILL GO INSIDE THE CONTAINER AND WE'LL THE MODIFICATION. INSTEAD OF THAT WE CHECK WITHOUT GOINT INSIDE OF THE CONTAINER SHORTCUT COMMAND IS"
+                docker exec -it cont-name "give command that you want to perform inside of container
+       Example: docker exec -it frontenf-cont "ls -lrt"
+                docker exec -it frontend-cont "printenv" //This is the command to see the passed Environment Variables (ENV)
+==================================================================================================================================================================================
+
+Directly also we can pass the ENV into docker-compose not only passing with ENV at run time as file  (Like above). Suppose pass ENV directly in flight service
+  flight:
+    container_name: database
+    build: ./flight/
+    ports:
+      - "1113:80"
+    volumes:
+      - volume 3: /devsecops/
+    networks:
+      - network3
+    environments:
+      APP_ENV: test
+      APP_PORT: 3000
+      DB_PORT: 3306
+      DB_host: mysql
+      
 
 
 
