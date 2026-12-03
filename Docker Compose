@@ -1,5 +1,7 @@
                           ***************************************** WHAT IS DOKCER_COMPOSE *************************************
                           ``````````````````````````````````````````````````````````````````````````````````````````````````````
+                                                    <<<<<<<<<<<<<<<<<<<< PART ONE >>>>>>>>>>>>>>>>>>>>
+
 Docker Compose is a tool for defining and running multi-container applications. It is the key to unlocking a streamlined and efficient development and deployment experience.
 
 Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single YAML configuration file. Then, with a single command, you create and start all
@@ -33,6 +35,8 @@ COMMANDS:
 
 ========== SAMPLE DOKCER_COMPOSE FILES ==========
 `````````````````````````````````````````````````
+CONSIDER PAYTM APPLCATION
+
 1. Sample docker-compose file1:
 ---
 services:
@@ -54,7 +58,43 @@ services:
 ...
 
 NOTE: IN REAL TIME DO NOT GIVE OR USE THE IMAGE IN DOCKER-COMPOSE BECAUSE DEVLOPER MADE AANY CHANGES AGAIN WE HAVE TO BUILD THE NEW IMAGES AND UPDATE THAT NEW IMAGES IN DOCKER-COMPOSE. IT IS VERY DIFFICULT CHNAGE THE
-      IMAGES IF WE HAVE MULTIPLE CONTAINERS SERVICE IN A DOCKER-COMPOSE FILE.
+      IMAGES IF WE HAVE MULTIPLE CONTAINERS SERVICE IN A DOCKER-COMPOSE FILE. IN REAL TIME WE GIVE HE PATH OF THE DOCKER-FILE IN DOCKER-COMPOSE AND FIRST WE BUILD IT AND THEN WE EXECUTE IT.
+
+2. Sample real time docker-compose method:
+First build the new docker image inside of bus or bank or flight (where ever code chnages happen for that service create or update new image).
+---
+services:
+  bank:
+    container_name: bank-cont
+    build: ./bank/
+    ports:
+      - "1111:80"
+  bus:
+    container_name: backend-cont
+    build: ./bus/
+    ports:
+      - "1112:80"
+  flight:
+    container_name: database-cont
+    build: ./flight/
+    ports:
+      - "1113:80"
+...
+
+Assume some code chnages happen in bus service. So in above file we have given build path not directly passed images. So first we build the docker-compose to build an updated image and execute.
+
+Now applpy these command:
+First build the docker-compose:-- docker-compose build  //TO BUILD WE NEED TO INSTALL BUILDX TOOL. SO FIRST INSTALL IT.
+second execute the docker-compose:-- docker-compose up -d
+
+So we don't need to change the image in docker-compose every time manually. Whenever any changes happened build the docker-compose and then execute docker-compose.
+___________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+                          ***************************************** DOKCER_COMPOSE *************************************
+                          ``````````````````````````````````````````````````````````````````````````````````````````````
+                                                  <<<<<<<<<<<<<<<<<<<< PART TWO >>>>>>>>>>>>>>>>>>>>
+
 
 
 
