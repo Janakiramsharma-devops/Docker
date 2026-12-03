@@ -142,10 +142,7 @@ networks:
 ...
 Now execute this docker-compose file:-- docker-compose up -d
 
-
-
-In Network we have different types of networks and network drivers
-
+In Network we have different types of networks and network drivers:
 1. Name: Bridge their host is also Bridge
 2. Name: Host their host is also Host
 3. Name: None their host is also Null
