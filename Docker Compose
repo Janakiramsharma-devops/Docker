@@ -65,7 +65,7 @@ First build the new docker image inside of bus or bank or flight (where ever cod
 ---
 services:
   bank:
-    container_name: bank-cont
+    container_name: frontend-cont
     build: ./bank/
     ports:
       - "1111:80"
@@ -95,6 +95,50 @@ ________________________________________________________________________________
                           ``````````````````````````````````````````````````````````````````````````````````````````````
                                                   <<<<<<<<<<<<<<<<<<<< PART TWO >>>>>>>>>>>>>>>>>>>>
 
+Now integrate volume and networks to the Docker-compose file.
+
+---
+services:
+  bank:
+    cobtainer_name: frontend-cont
+    build: ./bank/
+    ports:
+      - "1111:80"
+    volumes: 
+      - volume1: /aws/
+    networks:
+      - network1
+  bus:
+    container_name: backend-cont
+    build: ./build/
+    ports:
+      - "1112:80"
+    volumes:
+      - volume2: /devops/
+    networks:
+      - network2
+  flight:
+    container_name: database-cont
+    build: ./flifht/
+    ports:
+      - "1113:80"
+    volumes:
+      - volume3: /devsecops/
+    networks:
+      - network3
+
+volumes:
+  volume1:
+  volume2:
+  volume3:
+
+networks:
+  network1:
+    driver: bridge
+  network2:
+    driver: bridge
+  network3:
+    driver: bridge
 
 
 
