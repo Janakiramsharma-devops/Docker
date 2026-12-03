@@ -1,1 +1,72 @@
+                          ***************************************** WHAT IS DOKCER_RESOURCE_CONSTRAINTS *************************************
+                          ```````````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+By default, Docker containers have no resource constraints and can consume as much CPU and memory as the host kernel allows. You can enforce hard and soft limits using docker run flags, compose.yaml configurations, or 
+dynamically via docker update
+
+Docker Compose (compose.yaml)
+
+The query resources: limits matches the standard syntax used in modern Docker Compose (compose.yaml). Define both hard limits (limits) and soft reservations (reservations) under the deploy key.
+
+NOW WE ARE ADDING RESOURCE LIMITS TO BANK SERVICE
+
+---
+services:
+  bank:
+    container_name: frontend-cont
+    build: ./bank/
+    ports:
+      - "1111:80"
+    volumes:
+      - volume1: /aws/
+    networks:
+      - network1
+    env-file:
+      - dev.env
+    deploy:
+      resources:
+        reservations:
+          cpus: "0.5"
+          memory: 100M
+        limits:
+          cpus: "1.0"
+          memory: 200M
+
+  bus:
+    container_name: backend-cont
+    build: ./bus/
+    ports:
+      - "1112:80"
+    volumes:
+      - volume2: /devops/
+    networks:
+      - network2
+
+  flight:
+    container_name: database
+    build: ./flight/
+    ports:
+      - "1113:80"
+    volumes:
+      - volume 3: /devsecops/
+    networks:
+      - network3
+    environments:
+      APP_ENV: test
+      APP_PORT: 3000
+      DB_PORT: 3306
+      DB_host: mysql
+
+volumes:
+  volume1:
+  volume2:
+   volume3:
+  
+networks:
+  network1:
+    driver: bridge
+  network2:
+    driver: bridge
+  network3:
+    driver: bridge
 
