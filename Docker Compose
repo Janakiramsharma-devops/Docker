@@ -1,0 +1,33 @@
+                          ***************************************** WHAT IS DOKCER_COMPOSE *************************************
+                          ``````````````````````````````````````````````````````````````````````````````````````````````````````
+Docker Compose is a tool for defining and running multi-container applications. It is the key to unlocking a streamlined and efficient development and deployment experience.
+
+Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single YAML configuration file. Then, with a single command, you create and start all
+the services from your configuration file.
+
+Compose works in all environments - production, staging, development, testing, as well as CI workflows. It also has commands for managing the whole lifecycle of your application:
+- Start, stop, and rebuild services
+- View the status of running services
+- Stream the log output of running services
+- Run a one-off command on a service
+
+NOTE: WE HAVE TO WRITE THE DOCKER-COMPOSE FILE IN A YAML FORMATE. THE YAML FILE NAME SHOULD BE LIKE THIS
+      A. compose.yml
+      B. compose.yaml
+      C. docker-compose.yml
+      D. docker-compose.yaml
+
+COMMANDS:
+`````````
+1. Command for to execute a compose.yml or docker-compose.yml:-- dokcer-compose up -d
+2. Command to remove the containers created by docker-compose:-- docker-compose down
+3. Command to stop the containers created by docker-compose:-- docker-compose stop
+4. Command to start the containers created by docker-compose:-- docker-compose start
+5. Command to check list of containers created by docker-compose only:-- docker-compose ps   //TO GET ONLY MANUALLY CREATED CONTAINER IT IS NOT POSSIBLE
+6. Command to check list of volumes created by docker-compose only:-- docker-compose volume
+7. Command to check our compose file configurations:-- docker-compose config
+8. COMMAND TO CHECK ALL THE COMPLETE DOCKER-COMPOSE COMMANDS:-- docker-compose   //That's it we'll get the list of all docker-compose commands
+9. Command to pause the containers created by docker-compose:-- docker-compose pause  //If we pause the container it will be running but paused means, your current session will work but new request won't accept.
+10. Command to unpause the containers created by docker-compose:-- docker-compose unpause
+11. Command to check the docker-compose logs:-- docker-compose logs
+
