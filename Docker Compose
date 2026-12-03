@@ -139,6 +139,12 @@ networks:
     driver: bridge
   network3:
     driver: bridge
+...
+Now execute this docker-compose file:-- docker-compose up -d
+
+
+
+In Network we have different types of network drivers
 
 
 
