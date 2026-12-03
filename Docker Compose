@@ -31,3 +31,33 @@ COMMANDS:
 10. Command to unpause the containers created by docker-compose:-- docker-compose unpause
 11. Command to check the docker-compose logs:-- docker-compose logs
 
+========== SAMPLE DOKCER_COMPOSE FILES ==========
+`````````````````````````````````````````````````
+1. Sample docker-compose file1:
+---
+services:
+  bank:
+    container_name: frontend-cont
+    image: nginx
+    ports:
+      - "1111:80"
+  bus:
+    container_name: backend-cont
+    image: httpd
+    ports:
+      - "1112:80"
+  flight:
+    container_name: database-cont
+    image: shaikmustafa/cycle
+    ports:
+      - "1113:80"
+...
+
+NOTE: IN REAL TIME DO NOT GIVE OR USE THE IMAGE IN DOCKER-COMPOSE BECAUSE DEVLOPER MADE AANY CHANGES AGAIN WE HAVE TO BUILD THE NEW IMAGES AND UPDATE THAT NEW IMAGES IN DOCKER-COMPOSE. IT IS VERY DIFFICULT CHNAGE THE
+      IMAGES IF WE HAVE MULTIPLE CONTAINERS SERVICE IN A DOCKER-COMPOSE FILE.
+
+
+
+
+
+
