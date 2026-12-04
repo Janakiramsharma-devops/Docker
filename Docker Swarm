@@ -17,3 +17,49 @@ KEY FEATURES
 • Built-in Load Balancing & Discovery: Swarm uses an internal DNS and ingress routing mesh to automatically assign IP addresses and distribute incoming traffic evenly across container replicas.
 • Encrypted Networking: Multi-host overlay networks allow containers on different servers to communicate securely, backed by automatic mutual TLS (mTLS) encryption between nodes.
 • Rolling Updates: You can deploy application updates incrementally across replicas with configurable delays and automatic rollbacks if a deployment fails.
+_____________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+PRACTICAL:
+``````````
+First for sample or pratice purpose take one manager and 2 worker node:
+A. MANAGER 
+B. WORKER-1
+c. WORKER-2
+
+Install docker on every server: docker install -y && systemctl start docker && systemctl enable docker.
+
+NOW CREATE A CLUSTER IN MANAGER NODE: "docker swarm init"
+After giving "init" we will get a confirmation message like SWARM INITILIZED: CURRENT NODE IS NOW A MANGER. And also well get a token under the message that is usefule to run or execute that token in any node to make
+that node as a worker node.
+Token will be like: ""docker swarm join --token_some-randon-number and with ip:port"".
+
+NOTE: WE HAVE TO ADD THAT PORT IN OUR SECURITY GROUPS.
+
+
+• Command to check the all node and also to see which node is manager and which node is worker nodes:-- docker node ls
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
