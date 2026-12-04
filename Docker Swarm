@@ -70,6 +70,22 @@ If we increase(scale in) container replication or create the same container in a
 • Commad to check the service logs:-- docker service logs service_name
                                       docker service logs frontend
 
+• Commad to remove a cluster node:-- 
+  ----> Directly we can not able to remove a node first we have to make sure to down the node and the remove the node:
+      * Command to down a node is, Go to your worker server and apply this coomand: docker swarm leave
+      * Now delete the node
+      * Command to delete or remove a node is: docker node rm worker_node_name
+                                               docker node rm worker-2
+
+NOTE: WHEN WE ARE REMOVING THE WORKER NODE WE HAVE TO MAKE SURE TO REMOVE IT FROM MANAGER NODE, CAUSE WORKER NODE WON'T HAVE PERMISSIONS TO REMOVE.
+
+• To rejoin the worker node again we need token from manager like how we started initially, id we do not have that token use below cooand:
+
+  ---> Command to get the token: docker swarm join-token worker  -------->>>>>//Here we need worker-2 token that's i gave as worker, if you want manager mention as manager.
+  Then we will get the same token just copy and paste in worker-2 server to rejoin.
+        
+
+
 #####################################################################################################################################################################################################################
 #####################################################################################################################################################################################################################
 ONCE AGAIN COMPLETE PROCESS OF CREATING A SERVICE AND REST OF THE PROCESS:
