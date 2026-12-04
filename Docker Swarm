@@ -61,8 +61,14 @@ If we increase(scale in) container replication or create the same container in a
 • Commandto update or change the service images is:-- docker service update frontend --image=image_name
                                                       docker service update frontend --image=shaikmustafa/paytm:movie
 
-• Commad to service rollback from current version to previous version is:-- docker service rollback service_name
+• Commad to service rollback from current version to previous version is:-- docker service rollback service_name  //Here we can rollback to only to previous version not before that and not posibble for upfront also.
                                                                             docker service rollback frontend
+
+• Commad to get complete info about your service is:-- docker service inspect service_name
+                                                       docker service inspect frontend
+
+• Commad to check the service logs:-- docker service logs service_name
+                                      docker service logs frontend
 
 #####################################################################################################################################################################################################################
 #####################################################################################################################################################################################################################
