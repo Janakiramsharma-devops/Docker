@@ -50,8 +50,29 @@ If we increase(scale in) container replication or create the same container in a
 
 • Commad to scale the container is:-- docker service scale service_name=no.of-replicas
                                       docker service scale frontend=3
-  
 
+• Commad to remove the services is:-- docker service rm service_name
+                                      docker service rm frontend backend
+
+#####################################################################################################################################################################################################################
+#####################################################################################################################################################################################################################
+ONCE AGAIN COMPLETE PROCESS OF CREATING A SERVICE AND REST OF THE PROCESS:
+
+StEP 1: Create service
+        docker service create --name backend --publish 1112:80 shaikmustafa/cycle
+STEP 2: Check service created or not
+        docker service ls
+STEP 3: Check in which node container created
+        docker services ps backend
+STEP 4: Access application.
+
+*** NOTE: NOW WE ABLE TO ACCESS THE APPLICATION THROUGH ONE NODE ONLY BECAUSE THE CONTAINER IS CREATED ONLY IN ONE NODE, SO WE HAVE TO INCREASE (SCALE-IN) THE CONTAINER REPLICAS
+
+STEP 5: Increase the container replicas
+        docker service scale backend=4
+STEP 6: Now those replicas will create in 3 node but in randomly, so to check in which node containers created use STEP-3 command
+#####################################################################################################################################################################################################################
+#####################################################################################################################################################################################################################
 
 
 
