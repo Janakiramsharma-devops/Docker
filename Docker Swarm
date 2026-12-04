@@ -51,8 +51,18 @@ If we increase(scale in) container replication or create the same container in a
 • Commad to scale the container is:-- docker service scale service_name=no.of-replicas
                                       docker service scale frontend=3
 
+• Commad to scale the container is:-- docker service scale service_name=current-no.of-replicas-required-replica-count
+                                      Intitially replica count is 3 now scal-out to 2
+                                      docker service scale frontend=2
+
 • Commad to remove the services is:-- docker service rm service_name
                                       docker service rm frontend backend
+
+• Commandto update or change the service images is:-- docker service update frontend --image=image_name
+                                                      docker service update frontend --image=shaikmustafa/paytm:movie
+
+• Commad to service rollback from current version to previous version is:-- docker service rollback service_name
+                                                                            docker service rollback frontend
 
 #####################################################################################################################################################################################################################
 #####################################################################################################################################################################################################################
@@ -71,6 +81,11 @@ STEP 4: Access application.
 STEP 5: Increase the container replicas
         docker service scale backend=4
 STEP 6: Now those replicas will create in 3 node but in randomly, so to check in which node containers created use STEP-3 command
+
+
+ALSO, if we create only one container (one replica) then it will get create in node randomly. Consider the container created in manager node but if we allow the ports (7946, 4789, 2377, etc) in security groups in our
+      server, then we can ccess the application from worker-1 and worker-2 also. Because all the node are in one cluster only.
+      But this is not a correct method, it is better to sclae the replicas (container) in all the nodes or atleast in two nodes.
 #####################################################################################################################################################################################################################
 #####################################################################################################################################################################################################################
 
