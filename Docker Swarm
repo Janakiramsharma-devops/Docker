@@ -1,4 +1,3 @@
-
                           ***************************************** WHAT IS DOKCER_WARM *************************************
                           ```````````````````````````````````````````````````````````````````````````````````````````````````
 Docker Swarm (specifically Swarm mode) is Docker's native, built-in container orchestration tool that turns a pool of Docker hosts into a single, virtual cluster. It requires no extra installation and uses standard
