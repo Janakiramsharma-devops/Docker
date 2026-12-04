@@ -38,6 +38,21 @@ NOTE: WE HAVE TO ADD THAT PORT IN OUR SECURITY GROUPS.
 
 • Command to check the all node and also to see which node is manager and which node is worker nodes:-- docker node ls
 
+Now create a service in manger node: docker service create --name frontend --replicas 1 --publish 1111:80 shaikmustafa/dm  //Don't give your local images. Give only images which present in DockerHub.
+
+Now service will get created to check our service created or not command is
+
+• Command to check in our service or list of services created:-- docker docker service ls
+• Command to check in which node our container for that service got created is:-- docker service ps service_name 
+                                                                                  docker service ps frontend
+Now access the application once.
+If we increase(scale in) container replication or create the same container in all node we can access the same application in all the node.
+
+• Commad to scale the container is:-- docker service scale service_name=no.of-replicas
+                                      docker service scale frontend=3
+  
+
+
 
 
 
