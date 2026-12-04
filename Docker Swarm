@@ -1,1 +1,20 @@
 
+                          ***************************************** WHAT IS DOKCER_WARM *************************************
+                          ```````````````````````````````````````````````````````````````````````````````````````````````````
+Docker Swarm (specifically Swarm mode) is Docker's native, built-in container orchestration tool that turns a pool of Docker hosts into a single, virtual cluster. It requires no extra installation and uses standard
+Docker CLI and Compose syntax to deploy, scale, and self-heal containerized applications across multiple servers.
+
+CORE ARCHITECTURE & CONCEPTES:
+• Nodes: The individual physical or virtual machines running Docker Engine that participate in the cluster.
+  1. Manager Nodes: Maintain cluster state (using the Raft consensus algorithm), schedule workloads, and handle orchestration decisions. An odd number of managers (e.g., 3 or 5) is recommended for high availability.
+  2. Worker Nodes: Receive and execute the container tasks assigned to them by the manager nodes.
+• Services and Tasks: Instead of launching individual containers, you define a service specifying your desired state (container image, replica count, network, and ports). A task is the atomic unit of scheduling—the
+  actual running container placed on a node to fulfill that service.
+• Deployment Modes: Services can run in replicated mode (maintaining a specific number of identical tasks across the cluster) or global mode (running exactly one task on every available node, useful for monitoring agents).
+• Stacks: A group of interrelated services defined together in a standard docker-compose.yml file (using the deploy key) and launched with a single command.
+
+KEY FEATURES
+• Self-Healing: Managers continuously monitor node and container health. If a worker node goes down, Swarm automatically reschedules its tasks onto healthy nodes.
+• Built-in Load Balancing & Discovery: Swarm uses an internal DNS and ingress routing mesh to automatically assign IP addresses and distribute incoming traffic evenly across container replicas.
+• Encrypted Networking: Multi-host overlay networks allow containers on different servers to communicate securely, backed by automatic mutual TLS (mTLS) encryption between nodes.
+• Rolling Updates: You can deploy application updates incrementally across replicas with configurable delays and automatic rollbacks if a deployment fails.
