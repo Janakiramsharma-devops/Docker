@@ -3,7 +3,10 @@
 Docker Stack is a built-in Docker CLI feature used to deploy and manage multi-service applications across a Docker Swarm cluster using a standard Compose YAML file.
 While Docker Compose manages containers on a single host, docker stack schedules, scales, and orchestrates interconnected services, networks, and volumes across multiple nodes in a Swarm.
 
-Simply Stack = Compose + Swarm
+Simply, Compose = Creates multiple services on single host
+        Swarm = Creates single service on multiple hots
+        Stack = Compose + Swarm
+                Creates Multuiple services on multiple Hosts.
 
 Common Commands:
 All stack commands must be executed from a Swarm manager node:
