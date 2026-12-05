@@ -10,8 +10,8 @@ Simply, Compose = Creates multiple services on single host
 
 Common Commands:
 All stack commands must be executed from a Swarm manager node:
-• Deploy or update a stack. docker stack deploy -c compose.yaml <stack_name>
-• List active stacks. docker stack ls
-• List services in a stack. docker stack services <stack_name>
-• Inspect running tasks/containers. docker stack ps <stack_name>
-• Remove a stack. docker stack rm <stack_name>
+• Deploy or update a stack: docker stack deploy -c compose.yaml <stack_name>
+• List active stacks: docker stack ls
+• List services in a stack: docker stack services <stack_name>
+• Inspect running tasks/containers: docker stack ps <stack_name>
+• Remove a stack: docker stack rm <stack_name>
