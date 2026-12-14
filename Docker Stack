@@ -26,8 +26,8 @@ NOW WRITE THE COMPOSE FILE: compose.yml
 ---
 services:
 	mysvc1:
-		(container_name: cont-1) //here we don't need to give container name because in below we have 3 replicas means one container can not create with same name in same host. In docker stack we don't need to give container
-															 name. Even if we give docker stck will ignore it and the containers will get with a randm Id's
+		(container_name: cont-1) //Here we don't need to give container name because in below we have 3 replicas means one container can not create with same name in same host. In docker stack we don't need to give
+								   container name. Even if we give docker stck will ignore it and the containers will get with a random Id's
 		image: shaikmustafa/dm
 		ports:
 			- "1111:80"
