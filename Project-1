@@ -140,6 +140,11 @@ STEP-6: Write the compose fiule to auto make the process
 
         Check containers created or not: docker-compose ps
 
+        Access the application with 1115 port. If you are getting any issue while starting the container or container is getting stopped continousely the increase the 
+        related service resources.
+
+STEP-7: Docker stack. You write this by your OWN
+
 
 
 
