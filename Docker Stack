@@ -45,7 +45,9 @@ services:
 			- "1113:80"
 		deploy:
 			replicas: 3
-:wq
+:wq // If you want you can add volumes, environments, network
+
+
 
 Now run the compose file using stack ------>> docker stack deploy stack-name --compose-file=compose-file-name 
 											  docker stack deploy microsvc --compose-file=compose.ylm
