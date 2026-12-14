@@ -58,7 +58,8 @@ STEP-4: Now we have two services one for application (Docker-app) and second for
 STEP-5: Create containers for both services. Always create container for DB
         Go to Docker-DB folder: cd Docker-DB/
         First create the volume before creating container: docker volume create mydata
-        Create the container: docker run -d --name devopsdb -p 3306:3306 --mount src=mydata,destination=/var/lib/mysql/ -e MYSQL_ROOT_PASSWORD=devopspassword dbimage
+        Create the container: docker run -d --name devopsdb -p 3306:3306 --mount src=mydata,destination=/var/lib/mysql/ -e MYSQL_ROOT_PASSWORD=devopspassword dbimage   //Here db container nme has to be devopsdb only
+                                                                                                                                                                        //In real time db team will those informtion
         Check container created or not: docker ps
         Go inside of the container and check the data: docker exec -it devopsdb bash
             Inside container perform this commands:
@@ -67,6 +68,8 @@ STEP-5: Create containers for both services. Always create container for DB
                 --->show databases;
                 --->show tables;
                 --->select * from users;
+                exit
+
 
 
 
