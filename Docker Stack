@@ -15,3 +15,63 @@ All stack commands must be executed from a Swarm manager node:
 • List services in a stack: docker stack services <stack_name>
 • Inspect running tasks/containers: docker stack ps <stack_name>
 • Remove a stack: docker stack rm <stack_name>
+
+
+Practical Process: FOR PRACTICE TAKE 3 EC2 SERVERS ON IS MASTER AND REST OF THE TWO ARE WORKER-1 AND WORER-2
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+First create a cluster using swarm in master server ----> docker swarm init
+Now we will get a token and copy paste in both worker nodes.
+
+NOW WRITE THE COMPOSE FILE: compose.yml
+---
+services:
+	mysvc1:
+		(container_name: cont-1) //here we don't need to give container name because in below we have 3 replicas means one container can not create with same name in same host. In docker stack we don't need to give container
+															 name. Even if we give docker stck will ignore it and the containers will get with a randm Id's
+		image: shaikmustafa/dm
+		ports:
+			- "1111:80"
+		deploy:
+			replicas: 3
+	mysvc2:
+		image: shaikmustafa/paytm:movie
+		ports:
+			- "1112:80"
+		deploy:
+			replicas: 3
+	mysvc3:
+		image: shaikmustafa/cycle
+		ports:
+			- "1113:80"
+		deploy:
+			replicas: 3
+:wq
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
