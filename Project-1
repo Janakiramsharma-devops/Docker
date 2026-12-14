@@ -70,7 +70,7 @@ STEP-5: Create containers for both services. Always create container for DB
                 --->select * from users;
                 exit
 
-
+STEP-6: 
 
 
 
