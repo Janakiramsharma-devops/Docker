@@ -47,11 +47,40 @@ services:
 			replicas: 3
 :wq
 
+Now run the compose file using stack ------>> docker stack deploy stack-name --compose-file=compose-file-name 
+											  docker stack deploy microsvc --compose-file=compose.ylm
+All our services will get create also a network ------->> docker service ls
 
+So we will get 3 container in all services like mysvc1: cont1,cont2,cont3 (containers name will come with random names)
+												mysvc2: cont1,cont2,cont3 (containers name will come with random names)
+												mysvc3: cont1,cont2,cont3 (containers name will come with random names)
+Let's access the applications from all node(MASTER, WORKER-1, WORKER-2 IP's) with the same host port.
 
+So now we are able to access multuple services in multiple hosts.
 
-
-
+1. Command to see list of stack: docker stack ls
+2. Command to see list of services: docker service ls
+3. Command to see list of container in a service: docker service ps service-name
+												  docker service ps mysvc1
+4. Command to see all stack command:
+---> docker stack deploy
+	 Deploy a new stack or update an existing stack from a Compose file.	
+		- docker stack deploy -c compose.yaml <stack_name>
+---> docker stack ls	
+	 List all currently deployed stacks on the Swarm.	
+		- docker stac---> k ls
+---> docker stack ps
+	 List the tasks (containers) running within a specific stack.	
+		- docker stack ps <stack_name>
+---> docker stack services	
+	 List all services and their replica counts within a stack.	
+		- docker stack services <stack_name>
+---> docker stack config	
+	 Output the final merged and interpolated Compose configuration file.	
+		- docker stack config -c compose.yaml
+---> docker stack rm	
+	 Remove one or more stacks (and their associated services/networks).	
+		- docker stack rm <stack_name>
 
 
 
