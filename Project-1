@@ -53,27 +53,36 @@ STEP-4: Now we have two services one for application (Docker-app) and second for
         cd ..
         Now build the dockerfile: docker build -t dbimage .
 
-        So we have two image one for Application service and another is for Database service.
+        So we have two image one for Application service (appimage) and another is for Database service (dbimage).
 
 STEP-5: Create containers for both services. Always create container for DB
         Go to Docker-DB folder: cd Docker-DB/
         First create the volume before creating container: docker volume create mydata
-        Create the container: docker run -d --name devopsdb -p 3306:3306 --mount src=mydata,destination=/var/lib/mysql/ -e MYSQL_ROOT_PASSWORD=devopspassword dbimage   //Here db container nme has to be devopsdb only
-                                                                                                                                                                        //In real time db team will those informtion
-        Check container created or not: docker ps
-        Go inside of the container and check the data: docker exec -it devopsdb bash
-            Inside container perform this commands:
-                ---> mysql -u root -p
-                It will ask password give our password and enter
-                --->show databases;
-                --->show tables;
-                --->select * from users;
-                exit
 
-STEP-6: 
+                Create the container for DB:
+                Command: docker run -d --name devopsdb -p 3306:3306 --mount src=mydata,destination=/var/lib/mysql/ -e MYSQL_ROOT_PASSWORD=devopspassword dbimage   
+                        //Here db container nme has to be devopsdb only, In real time db team will those informtion
 
+                Check container created or not: docker ps
+                Go inside of the container and check the data: docker exec -it devopsdb bash
+                    Inside container perform this commands:
+                        ---> mysql -u root -p
+                        It will ask password give our password and enter
+                        --->show databases;
+                        --->show tables;
+                        --->select * from users;
+                        exit
 
+                Create container for APP, Also while creating the APP container link or attach it with DB container.
+                Command: docker run -d --name app-cont -p 1114:8080 --link devopsdb:mysqlconnection appimage
+                         //Here --link devopsdb:mysqlconnection means we are linking our App-cont with DB-cont and
+                           "mysqlconnection" is just a discription where we can give what kind of action we are doing.
+                Check container created or not: docker ps
 
+        Now we have two container one is for Application service (app-cont) and another is for Database service (devopsdb).
+
+        Access the application with your EC2 instance IP with port 8080.
+        Note: We have done al this process manually so from only Manager or Master node we can access the application.
 
 
 
