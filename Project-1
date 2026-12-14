@@ -1,1 +1,117 @@
+We are going to deploy a static application complete manually, that will have frontend, backend and database. We will go in a step by step procedure. 
+
+STEP-1: Get or Clone the code from GitHub.
+        Checkout to master branch ---->> git checkout master   //Here we have the code
+
+STEP-2: Now we have to build the code. To build we use maven. So install maven manually
+        sudo dnf install java-21-amazon-corretto-devel -y
+        cd /tmp
+        wget https://dlcdn.apache.org/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz
+        sudo tar -xzf apache-maven-3.9.16-bin.tar.gz -C /opt
+        sudo mv /opt/apache-maven-3.9.16 /opt/maven
+        export MAVEN_HOME=/opt/maven
+        export PATH=$MAVEN_HOME/bin:$PATH
+        sudo chmod +x /etc/profile.d/maven.sh
+        source /etc/profile.d/maven.sh
+
+        check where maven installed or not: mvn -v
+
+STEP-3: Now go to dockerwebapps directory and build the code
+        mvn clean install
+
+        We will get a target folder: ll
+        Go inside of target folder: cd target
+                                    ll
+        Go to dockerweapp folder: cd ..
+
+        Finally we got the war file inside of the target folder.
+
+STEP-4: Now we have two services one for application (Docker-app) and second for database (Docker-DB)
+        Firt write docker file for App service
+
+        cp -r target Docker-app/
+        cd /Docker-app
+        Write the docker file for our java application
+        vim Dockerfile
+          FROM tomcat:8-jre11
+          RUN rm -rf /usr/local/tomcat/webapps/*
+          COPY target/vprofile-v2.war /usr/local/tomcat/webapps/ROOT.war
+          CMD ["catalina.sh", "run"]
+
+        Now build the dockerfile for Docker-app: docker build -t appimage .
+        Check image: docker images
+        cd ..
+        
+        Now we are in dockerwebapps folder go to Docker-DB folder to write the dickerfile for Database
+        cd /Docker-DB
+        vim Dockerfile
+          FROM mysql:5.7.25
+          #do not enter passwords here it will get exposed.
+          ENV MYSQL-DATABAE="accounts"
+          COPY db_backup.sql docker-entrypoint-initdb.d/db_backup.sql
+
+        cd ..
+        Now build the dockerfile: docker build -t dbimage .
+
+        So we have two image one for Application service and another is for Database service.
+
+STEP-5: Create containers for both services.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
