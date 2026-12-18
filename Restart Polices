@@ -6,8 +6,7 @@ A Docker restart policy controls whether the Docker daemon automatically restart
 _____________________________________________________________________________________________________________________________________________________________________________________________________________________
         Policy           |                       Behavior	                                     |                                       Best Use Case                                                                |
 _________________________|_____________________________________________________________________|____________________________________________________________________________________________________________________|
-         no	             |   Never automatically restarts the container (default).             |  One-off scripts, temporary tasks, or local debugging.                                                             |
-      (deffault)
+         no	             |   Never automatically restarts the container (default).             |  One-off scripts, temporary tasks, or local debugging.                                                             |                                        
 `````````````````````````|`````````````````````````````````````````````````````````````````````|````````````````````````````````````````````````````````````````````````````````````````````````````````````````````|
 on-failure[:max-retries] | 	Restarts only if the container exits with a non-zero error code.   |  Batch jobs or background workers that should retry on crashes but stay stopped once finished.                     |
                          |   Does not restart after a daemon reboot unless it crashed prior.	 |                                                                                                                    |
@@ -19,3 +18,45 @@ on-failure[:max-retries] | 	Restarts only if the container exits with a non-zero
     unless-stopped       |   Behaves like always, except if you manually stop the container,   |  Most production web apps and databases where you want automatic recovery plus manual control during maintenance.  |
                          |   it will not restart even after a daemon reboot.                   |                                                                                                                    |
 `````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+IN DEFAULT POLICY 
+
+- Command for on-failure restart policy is: docker run -d --name containe_name -p hostp:contp --restart=on-failure:count image_name
+                                            docker run -d --name cont-1 -p 1111:80 --restart=on-failure:3 alpine
+  Note: Here count is how many time container try to restart after came exitied state with different code.
+
+- Command 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
