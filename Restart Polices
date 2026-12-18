@@ -19,13 +19,14 @@ on-failure[:max-retries] | 	Restarts only if the container exits with a non-zero
                          |   it will not restart even after a daemon reboot.                   |                                                                                                                    |
 `````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````
 
-IN DEFAULT POLICY 
 
 - Command for on-failure restart policy is: docker run -d --name containe_name -p hostp:contp --restart=on-failure:count image_name
                                             docker run -d --name cont-1 -p 1111:80 --restart=on-failure:3 alpine
   Note: Here count is how many time container try to restart after came exitied state with different code.
 
-- Command 
+- Command for Alway restart policy is: docker run -d --name containe_name -p hostp:contp --restart=alway image_name  //No limit the for thi policy, we can stop the container manually.
+
+- Command for Unless-stopped policy is: docker run -d --name containe_name -p hostp:contp --restart=unless-stopped image_name
 
 
 
