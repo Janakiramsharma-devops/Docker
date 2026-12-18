@@ -4,14 +4,15 @@
 A Docker restart policy controls whether the Docker daemon automatically restarts your containers when they exit or when Docker itself restarts.
 
 _____________________________________________________________________________________________________________________________________________________________________________________________________________________
-        Policy           |                       Behavior	                                     |                                       Best Use Case                                                              |
+        Policy           |                       Behavior	                                     |                                       Best Use Case                                                                |
 _________________________|_____________________________________________________________________|____________________________________________________________________________________________________________________|
          no	             |   Never automatically restarts the container (default).             |  One-off scripts, temporary tasks, or local debugging.                                                             |
+      (deffault)
 `````````````````````````|`````````````````````````````````````````````````````````````````````|````````````````````````````````````````````````````````````````````````````````````````````````````````````````````|
 on-failure[:max-retries] | 	Restarts only if the container exits with a non-zero error code.   |  Batch jobs or background workers that should retry on crashes but stay stopped once finished.                     |
-                         |   Does not restart after a daemon reboot unless it crashed prior.	 |                                                                                                                  |
-`````````````````````````|````````````````````````````````````````````````````````````````````|`````````````````````````````````````````````````````````````````````````````````````````````````````````````````````|
-       always	         |   Always restarts the container regardless of the exit code.        |  Core infrastructure that must come back online after a server reboot even if previously halted.                   |
+                         |   Does not restart after a daemon reboot unless it crashed prior.	 |                                                                                                                    |
+`````````````````````````|`````````````````````````````````````````````````````````````````````|~```````````````````````````````````````````````````````````````````````````````````````````````````````````````````|
+       always	           |   Always restarts the container regardless of the exit code.        |  Core infrastructure that must come back online after a server reboot even if previously halted.                   |
                          |   If manually stopped (docker stop), it stays stopped until the     |                                                                                                                    |
                          |   Docker daemon restarts.                                           |                                                                                                                    |
 `````````````````````````|`````````````````````````````````````````````````````````````````````|````````````````````````````````````````````````````````````````````````````````````````````````````````````````````|
